@@ -2,63 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hueforge Gallery</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nickel City Prints | Art. Layer by Layer.</title>
+  <meta name="description" content="Explore the Nickel City Prints collection of layered 3D printed HueForge art.">
+  <meta name="theme-color" content="#101720">
+  <link rel="icon" href="assets/branding/07-favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/branding/06-icon-512.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="branding.css">
 </head>
 <body>
-  <header class="hero">
-    <p class="eyebrow">Custom 3D Printed Hueforge Art</p>
-    <h1>Browse Designs</h1>
-    <p class="subtitle">Choose a category to see what is available.</p>
-  </header>
-
-  <main>
-    <section class="controls">
-      <input id="searchInput" type="search" placeholder="Search categories..." autocomplete="off">
-      <button id="clearButton" type="button">Clear</button>
-    </section>
-
-    <p id="resultCount" class="summary">Loading categories...</p>
-    <section id="grid" class="grid"></section>
-  </main>
-
-  <template id="cardTemplate">
-    <a class="card" href="#">
-      <div class="previewWrap">
-        <img class="preview" alt="">
-      </div>
-      <div class="cardBody">
-        <h2></h2>
-        <p class="meta"></p>
-      </div>
+  <header>
+    <a class="brand" href="#" aria-label="Nickel City Prints home">
+      <img src="assets/branding/05-header-transparent-dark-use.png" alt="Nickel City Prints — Art. Layer by Layer." width="1500" height="420">
     </a>
-  </template>
-
-  <script src="index.js"></script>
-
-<footer style="margin: 50px 0 20px 0; text-align: center; color: #888; font-size: 0.9em; line-height: 1.6;">
-    <p>
-        Many of the designs featured in this gallery are licensed works created by talented artists in the 3D printing community.
-        Physical prints are produced under valid commercial licenses.
-    </p>
-
-    <p>
-        Featured artists include
-        <a href="https://makerworld.com/@LoFi_Layers"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="color: #7dd3fc; text-decoration: none;">
-            LoFi Layers
-        </a>
-        and
-        <a href="https://makerworld.com/@TheHueforgeLady"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="color: #7dd3fc; text-decoration: none;">
-            TheHueforgeLady
-        </a>.
-    </p>
-</footer>
+    <nav>
+      <a href="#catalog">Explore catalog</a>
+      <a href="#about">About the prints</a>
+      <button id="saved" class="outline">♡ Saved <span id="savedCount">0</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><span></span> THE HUEFORGE COLLECTION</div>
+        <h1>Art<span class="art-period">.</span><br><em>Layer by layer.</em></h1>
+        <p>Discover richly layered 3D printed artwork, from iconic characters and gaming favorites to legendary faces.</p>
+        <a class="primary" href="#catalog">Explore the collection <span>↗</span></a>
+        <div class="stats">
+          <div><strong id="designTotal">—</strong><small>Designs</small></div>
+          <div><strong id="categoryTotal">—</strong><small>Categories</small></div>
+          <div><strong>3D</strong><small>Layered art</small></div>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </section>
+    <section id="catalog" class="catalog">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">FIND YOUR FAVORITES</div>
+          <h2>The collection<span>.</span></h2>
+        </div>
+        <div class="search"><span>⌕</span><input type="search" id="search" placeholder="Search all designs…" aria-label="Search designs"></div>
+      </div>
+      <div class="filters" id="categories"></div>
+      <div class="toolbar">
+        <div><span id="count">Loading designs…</span><button id="clear" hidden>Clear filters</button></div>
+        <div class="controls">
+          <label for="collection">Collection</label>
+          <select id="collection"><option value="">All collections</option></select>
+          <label for="photo"><input id="photo" type="checkbox"> Printed photos only</label>
+          <select id="sort" aria-label="Sort designs"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <button id="more" class="outline more" hidden>Load more designs ↓</button>
+    </section>
+    <section id="about" class="about">
+      <div class="about-heading">
+        <img src="assets/branding/03-emblem-transparent.png" width="940" height="662" alt="" loading="lazy">
+        <div><div class="eyebrow">MADE LAYER BY LAYER</div><h2>What is HueForge?</h2></div>
+      </div>
+      <p>HueForge artwork uses layers of colored filament to create striking imagery with real texture and depth. Browse artist renders alongside photos of physical prints where available. Many designs are licensed works by talented artists in the 3D printing community, including <a href="https://makerworld.com/@LoFi_Layers">LoFi Layers</a> and <a href="https://makerworld.com/@TheHueforgeLady">TheHueforgeLady</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-brand">
+      <img src="assets/branding/02-primary-transparent-dark-use.png" width="1245" height="967" alt="Nickel City Prints" loading="lazy">
+      <div><strong>Made for the love of the print.</strong><span>© Nickel City Prints · Buffalo, NY</span></div>
+    </div>
+    <a href="#">Back to top ↑</a>
+  </footer>
+  <dialog id="detail">
+    <button id="close" class="close" aria-label="Close details">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+  <script src="gallery.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+/* Approved silver/ice-blue branding; artwork retains its own colors. */
+:root{--bg:#101720;--panel:#192431;--ink:#f2f5fb;--muted:#b2bdcc;--accent:#9ed1ff;--line:#354354}
+body{background:radial-gradient(ellipse at 85% 0%,#203248 0%,#101720 43%);color:var(--ink)}
+header{background:#101720f5;padding-block:16px;min-height:94px}
+.brand{display:block;flex-shrink:0;width:clamp(220px,26vw,365px);letter-spacing:normal}
+.brand img{display:block;width:100%;height:auto;object-fit:contain}
+.primary,.filter.active{background:linear-gradient(135deg,#c5e4ff,#8dbce8);color:#111b29;border-color:#9ed1ff}
+.primary:hover,.filter.active:hover{background:#d4ebff}
+.hero{padding-top:54px}
+h1 em {
+    color: #a9d4ff;
+    display: block;
+    font-size: clamp(30px, 4.3vw, 68px);
+    letter-spacing: -.065em;
+    line-height: 1.05;
+    white-space: nowrap;
+    margin-top: -15px;
+}
+.hero-tile,.card{border-color:var(--line)}
+.hero-tile:after{background:linear-gradient(transparent,#101720e6)}
+.picture,.detail-layout img{background:#0b1017}
+.card:hover{border-color:#83a9cc}
+.badge,.heart{background:#111b29e8}
+.heart.on{color:#b7dcff}
+.outline:hover{border-color:#99bfdf;color:#d4ebff}
+.about{align-items:center;min-height:180px}
+.about-heading{display:flex;gap:22px;align-items:center}
+.about-heading img{width:90px;height:auto;flex:none}
+.about h2{font-size:clamp(27px,3.6vw,46px)}
+footer{align-items:center;background:#0d141d;padding-block:25px}
+.footer-brand{display:flex;gap:18px;align-items:center}
+.footer-brand img{width:120px;height:auto}
+.footer-brand strong,.footer-brand span{display:block}.footer-brand strong{color:var(--ink);font-size:14px}.footer-brand span{margin-top:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){header{min-height:70px;padding:12px 16px;gap:10px}.brand{width:min(56vw,230px)}.brand img{width:100%}nav{gap:0}.outline{padding:8px 11px}.hero{padding-top:34px}.about-heading img{width:65px}.about-heading{gap:13px}.footer-brand img{width:84px}.footer-brand{gap:12px}}
+.art-period {
+    position: relative;
+    left: 5px;
+    top: 0px;
+}
